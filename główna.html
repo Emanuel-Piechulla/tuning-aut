@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AUTA</title>
+  <style>
+    :root { --green: #064420; }
+    body {
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #222;
+      background: linear-gradient(0deg, #90ee90 30%, #90ee90 50%, #ffffff 100%);
+       transition: background 0.5s ease;
+    }
+
+    /* nawigacja - tekstowe linki */
+    nav {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 16px;
+      position: relative;
+      padding: 6px 2px;
+      cursor: pointer;
+      transition: color .18s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      height: 2px;
+      width: 0;
+      background: var(--green);
+      transition: width .18s;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover { color: #0b6e2b; }
+    .nav-link.active { color: #708176; }
+    .nav-link.active::after { width: 100%; }
+
+    /* sekcje */
+    .tab { display: none; }
+    .tab.show { display: block; }
+
+    @media (max-width:600px) {
+      .nav-link { font-size: 14px; }
+    }
+     .color-picker {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      display: flex;
+      gap: 10px;
+      z-index: 1000;
+    }
+    .color-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 2px solid white;
+      box-shadow: 0 0 4px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+    .color-box:hover { transform: scale(1.1); }
+
+    .green { background: linear-gradient(0deg, #90ee90 0%, #90ee90 30%, #ffffff 100%); }
+    .blue { background: linear-gradient(0deg, #617af6 0%, #73c4e4 30%, #ffffff 100%); }
+    .red  { background: linear-gradient(0deg, #b81212 0%, #a33b3b 30%, #ffffff 100%); }
+  
+    .text-section {
+  padding: 40px 20px;
+  text-align: justify;
+  max-width: 900px;
+  margin: auto;
+}
+
+.photo-section {
+  position: relative;
+  background-image: url(bmwm3e30.png); /* ← tu wpisz nazwę swojego pliku */
+  background-size: cover;
+  background-position: center;
+  height: 700px; /* wysokość zdjęcia */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  overflow: hidden;
+  margin: 40px 0;
+  border-radius: 10px;
+}
+
+/* półprzezroczyste przydymienie */
+.photo-section .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45); /* im większa liczba, tym ciemniejsze przydymienie */
+  z-index: 1;
+}
+
+/* TEKST W GÓRNYM LEWYM ROGU */
+.photo-text {
+  position: absolute;
+  top: 70px;     /* odległość od góry */
+  left: 50px;    /* odległość od lewej */
+  text-align: left;
+  z-index: 2;
+}
+.text-columns {
+  display: flex;
+  gap: 40px;           /* odstęp między kolumnami */
+  width: 100%   /* szerokość całego bloku */
+  margin: 20px 0 20px 20px;   /* wycentrowanie na stronie */
+  flex-wrap: wrap;     /* na węższych ekranach kolumny będą się układać pod sobą */
+}
+
+.text-columns .column {
+  flex: 0 0 55%;             /* każda kolumna zajmuje połowę szerokości */
+  text-align: left;    /* wyrównanie tekstu do lewej */
+}
+
+.text-columns .column-right {
+  flex: 0 0 35%;
+  text-align: left;
+}
+.calc-icon {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.calc-icon:hover {
+  transform: scale(1.1);
+}
+
+  .home-bg {
+background-image: url(garaż-tuning.jpg);
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+min-height: 700px;
+padding: 30px;
+
+border-radius: 15px;
+  }
+  .home-bg {
+  width 700px;
+margin: 40px auto;
+padding: 30px;
+border-radius: 20px;
+background: linear-gradient(
+  135deg,
+  rgba(255,255,255,0.35),
+  rgba(255,255,255,0.1)
+);
+backdrop-filter: blur(8px);
+box-shadow: 0 0 25px rgba(0,0,0,0.4);
+font-size: 24px;
+  }
+  </style>
+</head>
+<body>
+  <div class="color-picker">
+    
+    <div class="color-box green" onclick="changeBg('linear-gradient(45deg, #90ee90 0%, #90ee90 30%, #ffffff 100%)')"></div>
+    <div class="color-box blue" onclick="changeBg('linear-gradient(45deg, #617af6 0%, #87ceeb 30%, #ffffff 100%)')"></div>
+    <div class="color-box red"  onclick="changeBg('linear-gradient(45deg, #b81212 0%, #a33b3b 30%, #ffffff 100%)')"></div>
+    <a href="kalkulator.html" target="_blank" title="Kalkulator stosunku mocy do masy">
+  <img src="kalkulator.jpg" class="calc-icon">
+  
+</a>
+
+  </div>
+  <h1><FONT COLOR="olive">Części samochodowe</FONT></h1>
+  <h2>Najważniejsze części samochodowe do tuningu</h2>
+  <hr>
+
+  <!-- MENU - data-target dopasowane do id sekcji (bez spacji) -->
+  <nav>
+    <a class="nav-link active" data-target="home">Home</a>
+    <a class="nav-link" data-target="TUNING">TUNING</a>
+    <a class="nav-link" data-target="walki-rozrzadu">Wałki rozrządu</a>
+    <a class="nav-link" data-target="tloki">Tłoki</a>
+    <a class="nav-link" data-target="korbowody-wzmocnione">Korbowody wzmocnione</a>
+    <a class="nav-link" data-target="turbosprezarka">Turbosprężarka</a>
+    <a class="nav-link" data-target="Zawieszenie sportowe (gwintowane)">Zawieszenie sportowe (gwintowane)</a>
+    <a class="nav-link" data-target="system-nos">System podtlenku azotu (NOS/Nitro)</a>
+    <a class="nav-link" data-target="sprzeglo-sportowe">Sprzęgło sportowe</a>
+  </nav>
+  <hr>
+
+  <!-- SEKCJE (ID zmienione tylko w atrybucie id — widoczny tekst bez zmian) -->
+  <div id="home" class="tab show home-bg">
+    <h2>Witaj!</h2>
+    <p>Tutaj znajdziesz najważniejsze informacje o częściach samochodowych potrzebnych do tuningu</p>
+      <p style="position: fixed; bottom: 20px; left: 20px;"><strong>Wykonał: Emanuel Piechulla</strong></p>
+  </div>
+
+  <div id="TUNING" class="tab">
+    <h1>Co to tak naprawdę tuning?</h1>
+    <p><FONT SIZE="4"><strong>Tuning samochodów</strong> (z ang. regulacja, strojenie) – zmiana standardowego wyglądu samochodu i jego fabrycznych parametrów technicznych celem stworzenia oryginalnego egzemplarza danego modelu, dostosowanego do gustu właściciela (kolorystyka, osiągi, eksploatacja itp.). Jest to bardzo szerokie pojęcie, pod które podlegają zarówno niewielkie wizualne modyfikacje, jak również przebudowywanie całej karoserii auta czy też modyfikacje mechaniczne z wymianą na mocniejszy silnik włącznie[3]. Najczęściej wyróżnia się tuning mechaniczny, tuning elektroniczny, tuning optyczny (wizualny) i tuning akustyczny wewnętrzny lub zewnętrzny
+</FONT>
+        <h2>Tuning mechaniczny</h2>
+<hr>
+<FONT SIZE="4">Są to modyfikacje silnika, układu napędowego, paliwowego i podwozia pojazdu, dzięki którym osiąga się polepszenie parametrów technicznych i właściwości jezdnych. Modyfikacje układu napędowego i paliwowego mają na celu otrzymanie większej mocy, większego momentu obrotowego, a dzięki temu osiągnięcie większych przyspieszeń i większej prędkości maksymalnej. Mogą to być na przykład:
+
+<br><br>-wymiana tłoków i korbowodów na bardziej wytrzymałe umożliwiające uzyskanie większej mocy i momentu obrotowego bez ryzyka zniszczenia elementów układu korbowo-tłokowego, bądź takie które zmienią stopień sprężania w cylindrach.
+<br>-montaż intercoolera (w silnikach doładowanych turbosprężarką lub sprężarką mechaniczną)
+<br>-wymiana wałka rozrządu na sportowy
+<br>-wymiana gaźnika
+<br>-zastosowanie filtra powietrza o zwiększonej przepustowości
+<br>-zmiana faz rozrządu
+<br>-zastosowanie wysokoenergetycznych świec zapłonowych
+<br>-planowanie głowicy celem podwyższenia stopnia sprężania
+<br>-zastosowanie tłumika o obniżonym poziomie oporów przepływu spalin
+<br>-polerowanie i prostowanie rur układu dolotowego i wydechowego
+<br>-zamontowanie turbosprężarki (dla bezpieczeństwa również zaworu blow off)
+<br>-wymiana skrzyni biegów (o innych przełożeniach i czasem o innym sposobie sterowania) i zastosowanie wzmocnionego sprzęgła. Z zasady w tuningowanych pojazdach stosowane są wyłącznie mechaniczne skrzynie biegów, często niesynchronizowane
+<br><br>Modyfikacje podwozia mają na celu osiągnięcie lepszej przyczepności i stabilności pojazdu. Mogą to być na przykład:
+
+<br><br>-wzmocnione hamulce, odpowiednio do wzrostu prędkości, z jaką eksploatuje się pojazd
+<br>-alufelgi, czyli felgi z lekkiego stopu (normalnie jest to stop aluminium lub stop magnezu) – dzięki obniżeniu masy nieresorowanej koła szybciej odzyskują kontakt z nawierzchnią
+<br>-obniżenie i zmiana parametrów zawieszenia – dzięki obniżeniu środka ciężkości pojazd lepiej trzyma się drogi, zaś zmienione charakterystyki resorów i amortyzatorów zapewniają lepszą przyczepność i szybszy odzysk kontaktu opon z nawierzchnią
+<br>-wymiana mechanizmu różnicowego na mechanizm o podwyższonym współczynniku tarcia dla poprawy sterowności samochodu
+<br><br>Częścią tuningu może też być montaż elementów podnoszących bezpieczeństwo kierowcy (5-punktowe pasy bezpieczeństwa, klatka zapobiegająca zgnieceniu przedziału pasażerskiego, układ gaśniczy, dodatkowe reflektory) i pozwalających kierowcy na pełniejszą kontrolę nad pojazdem (kierownica o mniejszej średnicy, dodatkowe wskaźniki pracy podzespołów silnika).
+
+<br><br>Zakres modyfikacji zależy od przeznaczenia pojazdu i zasobności kieszeni właściciela. Najszerszy zakres tuningu spotyka pojazdy przeznaczone do udziału w rajdach. Tuning przeprowadzają specjalizowane firmy, choć niektóre elementy można kupić na rynku detalicznym i zainstalować samemu lub w zaprzyjaźnionym warsztacie.
+
+<br><br>Źle przeprowadzony tuning mechaniczny może dać rezultaty odmienne od oczekiwanych. Na przykład samo obniżenie zawieszenia przez skrócenie sprężyn powoduje zmianę geometrii zawieszenia, przez co mimo obniżenia środka ciężkości spada przyczepność na zakrętach! Źle dobrany i źle ustawiony spojler również obniża osiągi pojazdu przez zwiększenie oporu powietrza, nie dając w zamian polepszenia przyczepności. Zastosowanie tzw. sportowego tłumika, o ile nie jest częścią starannego dopieszczenia silnika i całego układu wydechowego, daje tylko efekty dźwiękowe, nie mając zauważalnego wpływu na osiągi.
+</FONT>    
+<h2>Tuning elektroniczny</h2>
+<hr>
+<FONT SIZE="4">
+  Tuning elektroniczny ma cel podobny, co tuning mechaniczny, ale z uwagi na to, że dotyczy zmian oprogramowania elektronicznego modułu sterowania silnika, może być wyróżniony jako osobna kategoria. Dzięki zmianom oprogramowania można zmienić:
+<br>-prędkość maksymalną
+<br>-maksymalne obroty silnika
+<br>-ciśnienie doładowania (jeśli auto wyposażone jest w turbosprężarkę o zmiennej geometrii łopatek lub zawór upustowy/recyrkulacyjny sterowany elektronicznie)
+<br>-Stosunek paliwa do powietrza (air:fuel ratio)
+<br>-kąt zapłonu
+<br>-kąt i czas wtrysku
+<br>Producenci silników spalinowych pozostawiają pewną rezerwę mocy i momentu obrotowego w seryjnym oprogramowaniu sterownika silnikowego. Ma ona na celu zapewnienie bezpieczeństwa jednostki napędowej w przypadkach bardzo wysilonej pracy lub bardzo złych warunków pracy dla silnika. Bezpieczne przyrosty dla silników wolnossących to ok. 5% oryginalnej mocy, dla silników doładowanych 20%, a nawet 50% nominalnej mocy.
+</FONT>
+<h2>Tuning optyczny</h2>
+<hr>
+<FONT SIZE="4">
+  Ma na celu zmianę wyglądu pojazdu, podkreślenie jego wyższych parametrów, a także zaznaczenie indywidualności właściciela i podniesienie komfortu jazdy. Niektóre elementy tuningu mechanicznego są jednocześnie elementami tuningu optycznego (np. alufelgi) albo wręcz nie mają żadnego zauważalnego wpływu na osiągi, stając się jedynie optycznym tuningiem (np. sportowy tłumik wstawiony w miejsce fabrycznego, gdy jego montaż nie wiąże się z tuningiem silnika). Generalnie jednak tuning optyczny jest przeciwieństwem mechanicznego, gdyż albo nie prowadzi do polepszenia osiągów pojazdu, albo wręcz osiągi pogarsza. Przykładem może być montaż różnych „dekoracji” zwiększających opór powietrza lub zastosowanie zbyt dużych felg, a tym samym szerokich opon, do samochodu o słabych osiągach – szerokie opony zwiększają opory ruchu, co przekłada się na dynamikę jazdy, a właściwie jej brak.
+<br>Pojęcie tuningu optycznego przyjęło się, jednak nie jest do końca prawidłowe. Tuning to wyłącznie dostrajanie i ulepszanie podzespołów, które mają za zadanie wprawiać samochód w ruch, czyli osiąganie większej prędkości, zwiększenie przyspieszenia, zwiększenie elastyczności silnika. Tuningiem nie jest jednak instalowanie systemów car-audio, instalowanie komponentów, które mają za zadanie zwiększenie atrakcyjności samochodu itp.
+</FONT>
+<h2>Zmiany niezaliczane do tuningu</h2>
+<hr>
+<FONT SIZE="4">
+  Niektóre modyfikacje samochodu nie są uważane za tuning.
+  <br><br>Po pierwsze są to zmiany polegające na wprowadzaniu rozwiązań dostępnych u producenta danego modelu samochodu, ale nieobecnych w konkretnej wersji wyposażeniowej – do tuningu jednakże mogą zostać zaliczone funkcjonalne odpowiedniki tych zmian wykonane przy użyciu nieproducenckich rozwiązań. Dla przykładu nabywca samochodu w wersji wyposażeniowej nieprzewidującej instalacji kierunkowskazów bocznych w lusterkach oraz podgrzewania szkieł lusterek, jeśli doprowadzi do zainstalowania fabrycznych lusterek wyposażonych w takie rozwiązania, ale przeznaczonych do innych wersji wyposażeniowych, nie przeprowadza tuningu. Natomiast, jeśli ów właściciel zamontuje zindywidualizowane (nieproducenckie) kierunkowskazy boczne w lusterkach oraz instalację podgrzewającą zamiast rozwiązań fabrycznych, to jego działania czasem zostaną uznane za tuning.
+  <br><br>Po drugie za tuning nie są uważane zmiany, których zastosowanie wynikło z okoliczności innych niż wolna wola właściciela. Przykładem takich rozwiązań może być dostosowanie oświetlenia, lusterek bocznych i układu wydechowego w samochodzie sprowadzonym z USA do polskich wymogów.
+</FONT>
+</p>
+<section class="photo-section">
+  <div class="overlay"></div>
+  <div class="photo-text">
+    <h1>Moc, styl, charakter</h1>
+    <h2>Najczęściej wybierane auta do tuningów to stare klasyki takie jak: 
+      <br>BMW, Mercedes, Volkswagen, Opel czy Toyota.</h2>
+  </div>
+</section>
+<section class="text-columns">
+  <div class="column">
+  <h1><strong>Pierwszym samochodem w zestawie będzie oczywiście BMW</strong></h1>
+  <p>
+    <FONT SIZE=4><br><strong>BMW, legenda tuningu i motoryzacyjnej pasji.</strong>
+    <br>Marka BMW od dekad jest symbolem czystej radości z jazdy, precyzyjnego prowadzenia i doskonałego balansu między osiągami a techniką. W świecie tuningu modele takie jak E30, E36 czy E46 stały się wręcz kultowe – to auta, które nie tylko świetnie wyglądają, ale przede wszystkim dają ogromne możliwości modyfikacji.
+    <br><br><STRONG>Silniki stworzone do mocy</STRONG>
+    <br>Kluczową zaletą BMW z lat 80. i 90. są legendarne jednostki napędowe – zwłaszcza rzędowe sześciocylindrowe silniki z serii M50, M52 czy M54. Te konstrukcje słyną z wytrzymałości, prostoty i potencjału tuningowego. Bez problemu znoszą zwiększone ciśnienie doładowania (turbo, kompresor), a po odpowiednim wzmocnieniu potrafią generować nawet 400–600 KM bez utraty niezawodności.
+    <br><br>Silniki te były konstruowane w czasach, gdy priorytetem była mechaniczna trwałość, a nie oszczędność czy normy emisji. Dlatego mają mocne bloki żeliwne, solidne wały korbowe i układy rozrządu, które bez problemu znoszą wysokie obroty. To sprawia, że BMW E30 czy E36 to idealna baza dla projektów turbo, swapów i budowy samochodów torowych.
+    <br><br><strong>Napęd, który daje frajdę</strong>
+    <br>Kolejnym powodem, dla którego BMW tak często trafia do warsztatów tuningowych, jest napęd na tylną oś (RWD).
+Dzięki niemu auta tej marki idealnie nadają się do driftu i sportowej jazdy. W połączeniu z idealnym rozkładem masy (50:50) dają kierowcy pełną kontrolę nad autem. To właśnie dlatego E36 Coupe czy E30 325i są tak często spotykane na torach driftingowych w całej Europie.
+<br><br><strong>Ogromna baza części i modyfikacji</strong>
+<br>Do starszych modeli BMW dostępna jest ogromna ilość części tuningowych – od zawieszeń gwintowanych, przez układy hamulcowe, po zestawy swapowe silników. Istnieją setki firm specjalizujących się tylko w tuningowaniu BMW – jak Driftworks, Wisefab, Schmiedmann, H&R, BC Racing czy Garrett.
+<br><br>Dzięki popularności tych modeli w motorsporcie i tuningu, nawet skomplikowane modyfikacje można wykonać relatywnie tanio i z gotowych zestawów.
+<br><br><strong>Styl i kultura</strong>
+<br><br>BMW to nie tylko mechanika – to kulturowe zjawisko. Auta te stały się ikonami w świecie driftu, torowych przeróbek i stylu stance.
+Od klasycznego E30 z silnikiem M20B25 po nowoczesne E46 z M54B30 – każdy projekt ma duszę. BMW ma też ogromną społeczność pasjonatów, fora, kluby i spoty, które sprawiają, że tuning tych aut to coś więcej niż hobby – to sposób życia.
+<br><br><strong>Podsumowanie</strong>
+<br>BMW to fundament tuningu w Europie. Klasyczne modele E30 i E36 łączą prostotę konstrukcji, solidne silniki i tylny napęd, co czyni z nich idealną bazę do budowy driftowozu, auta torowego lub mocnego daily car’a.
+Do dziś to jedne z najbardziej modyfikowanych samochodów na świecie – i nic dziwnego. To po prostu idealne połączenie techniki, stylu i emocji.
+</FONT>
+  </p>
+  </div>
+  <div class="column-right">
+    <img src="bmwm3e302.png" alt="BMW e30" style="width:100%; margin-bottom:20px; border-radius:10px;">
+  <img src="bmwm3e36.png" alt="BMW e36" style="width:100%; margin-bottom:20px; border-radius:10px;">
+  </div>
+</section>
+  </div>
+
+  <div id="walki-rozrzadu" class="tab">
+    <h2>Wałki rozrządu</h2>
+    <img src="Wałki.png" alt="Wałki rozrządu" height="150px"/>
+    <br><a href="https://www.google.com/search?sca_esv=8d0681f1a4a4235b&rlz=1C1KNTJ_plPL1001PL1001&sxsrf=AE3TifOAHo1ztYX_vNXDObjxuwvncMFmAg:1762430831936&udm=2&fbs=AIIjpHwW-0r_Aj4UyfJvqQzQzjQGPkdFwNWJMjp7ONeF1JSw4IN6zolT7TizV9VeFPy0l-c7uj-g1gGQPpmMwMoGhaQ4-SPtqSRB7FGDdTEvVjf1CX43Y-q61MVD1Iz7RMFZ-c1VBvt9akTr0f3VmqBPx_3zHBfpcegi7GUhFmnYe9TSpXx3bqZzgSbnKHmrpLXvTq9MkZmh-YKpj7PQ09QZk9bkGbhGTHcMoa4gvlghA8Yo5xBbpg4&q=wa%C5%82ki+rozrz%C4%85du+sportowe+png&sa=X&ved=2ahUKEwjok7a9vt2QAxXNSfEDHX3BIwoQtKgLegQIERAB&biw=1536&bih=776&dpr=1.25#vhid=MlUc45Aw5JFbFM&vssid=mosaic" target="_blank"><h6>Źródła</h6></a>
+    <hr />
+    <p>
+      <ul><li><strong>Do czego służą:</strong></li>
+      <br>Wałek rozrządu odpowiada za precyzyjne otwieranie i zamykanie zaworów w silniku w odpowiednich momentach cyklu pracy.
+      Sportowe wałki rozrządu zmieniają charakterystykę pracy silnika – pozwalają dłużej i szerzej otwierać zawory,
+      dzięki czemu do cylindrów trafia więcej mieszanki paliwowo-powietrznej.
+      <hr>
+      <br><li><strong>Jak działa:</strong></li>
+      <br>Profil krzywek na sportowych wałkach ma inny kształt i czas trwania otwarcia zaworów. Oznacza to, że zawory otwierają się szybciej, pozostają otwarte dłużej i zamykają później. Dzięki temu silnik może „oddychać” efektywniej, zwłaszcza przy wysokich obrotach.
+      <hr>
+      <br><li><strong>Efekt:</strong></li>
+      <br>Wyższa moc w górnym zakresie obrotów.
+      <br>Poprawa momentu obrotowego w określonym zakresie (zależnie od typu wałka).
+      <br>Charakterystyczne, nierówne „bulgotanie” na biegu jałowym (tzw. „cam lope”).
+      <hr>
+      <br><li><strong>Inne informacje:</strong></li>
+      <br>Wałki można dobrać do stylu jazdy – „street” (umiarkowane zmiany) lub „race” (maksymalne osiągi).
+      <br>Wymagają często korekty map w ECU i lepszego układu dolotowego/wydechowego.
+      <br>W silnikach DOHC (z dwoma wałkami) można niezależnie regulować ssący i wydechowy wałek.
+      <hr>
+      </ul>
+    </p>
+  </div>
+
+  <div id="tloki" class="tab">
+    <h2>Tłoki</h2>
+    <img src="tłoki-1.png"alt=tłoki" height="150px"/>
+    <img src="tłoki-2.png"alt=tłoki" height="150px"/>
+    <hr>
+    <p>
+      <ul><li><strong>Do czego służą:</strong></li>
+      <br>Tłoki są sercem jednostki napędowej – przenoszą siłę spalania mieszanki paliwowo-powietrznej na ruch wału korbowego. W wersji sportowej są projektowane tak, by wytrzymać ekstremalne ciśnienia i temperatury przy zwiększonej mocy.
+      <hr>
+      <br><li><strong>Jak działają:</strong></li>
+      <br>Kute tłoki powstają poprzez „wykucie” z litego kawałka aluminium pod wysokim ciśnieniem. Taki proces sprawia, że struktura metalu jest gęstsza i bardziej odporna na odkształcenia. Dzięki temu tłoki są mocniejsze, lżejsze i odporne na „spalenie” przy pracy z turbosprężarką lub nitro.
+      <hr>
+      <br><li><strong>Efekt:</strong></li>
+      <br>Wyższa wytrzymałość – idealne do silników turbo, kompresorów i nitro.
+      <br>Lżejsza masa = szybsza reakcja silnika.
+      <br>Możliwość pracy na wyższych obrotach bez ryzyka pęknięcia
+      <hr>
+      <br><li><strong>Inne informacje:</strong></li>
+      <br>Często stosowane razem z kutymi korbowodami i wzmocnionymi sworzniami.
+      <br>Mogą wymagać docierania oraz innego luzu montażowego (rozszerzalność cieplna aluminium).
+      <br>Zwiększają niezawodność przy tuningu powyżej +100 KM.
+      <hr>
+      </ul>
+    </p>
+  </div>
+
+  <div id="korbowody-wzmocnione" class="tab">
+    <h2>Korbowody wzmocnione</h2>
+    <img src="korbowody1.jpg" alt"korbowody" height="120px"/>
+    <img src="korbowody2.jpg" alt"korbowody" height="150px"/>
+    <hr>
+    <p>
+      <ul><li><strong>Do czego służą:</strong></li>
+        <br>Tłoki są sercem jednostki napędowej – przenoszą siłę spalania mieszanki paliwowo-powietrznej na ruch wału korbowego. W wersji sportowej są projektowane tak, by wytrzymać ekstremalne ciśnienia i temperatury przy zwiększonej mocy.
+        <hr>
+        <br><li><strong>Jak działają:</strong></li>
+        <br>Wzmocnione korbowody wykonuje się ze stali wysokostopowej lub tytanu. Mają większe przekroje i są precyzyjnie wyważone. Dodatkowo stosuje się lepsze śruby łączące, które utrzymują większe ciśnienie i obciążenia dynamiczne.
+        <hr>
+        <br><li><strong>Efekt:</strong></li>
+        <br>Możliwość bezpiecznej pracy przy wyższej mocy i obrotach.
+        <br>Brak ryzyka „rozwalenia silnika” przy dużym doładowaniu.
+        <br>Lepsza równowaga silnika – mniejsze wibracje.
+        <hr>
+        <br><li><strong>Inne informacje:</strong></li>
+        <br>Popularne w silnikach, które mają być „boostowane” (turbo, nitro, kompresor).
+        <br>Zazwyczaj montaż wymaga pełnego rozebrania silnika.
+        <br>Dobrze dobrany zestaw tłoki + korbowody = podstawa do tzw. „forged engine” (silnik kuty).
+
+    </p>
+  </div>
+
+  <div id="turbosprezarka" class="tab">
+    <h2>Turbosprężarka</h2>
+    <img src="turbosprężarka1.png" alt="turbosprezarka" height="150px"/>
+    <img src="turbosprężarka2.png" alt="turbosprezarka" height="150px"/>
+    <hr>
+    <p>
+      <ul><li><strong>Do czego służą:</strong></li>
+        <br>To jedno z najbardziej popularnych i efektywnych źródeł zwiększenia mocy silnika. Turbosprężarka wtłacza więcej powietrza do cylindrów, co pozwala spalić więcej paliwa i uzyskać większą moc.
+        <hr>
+        <br><li><strong>Jak działają:</strong></li>
+        <br>Turbosprężarka ma dwie strony: turbinę i sprężarkę. Turbina napędzana jest spalinami, które obracają wirnik połączony wałkiem z częścią sprężającą. Ta z kolei tłoczy powietrze do silnika pod ciśnieniem. Efektem jest wzrost masy powietrza w cylindrach, a więc i efektywność spalania.
+        <hr>
+        <br><li><strong>Efekt:</strong></li>
+        <br>Ogromny wzrost mocy (nawet 30–100%).
+        <br>Lepszy moment obrotowy w całym zakresie.
+        <br>Charakterystyczne świsty i „syknięcia” zaworu upustowego (blow-off).
+        <hr>
+        <br><li><strong>Inne informacje:</strong></li>
+        <br>Wymaga modyfikacji układu paliwowego, dolotowego i wydechowego.
+        <br>Pożądane jest zastosowanie intercoolera do schłodzenia powietrza doładowanego.
+        <br>Kluczowy parametr: ciśnienie doładowania (np. 0,5–2 bar).
+        <hr>
+    </p>
+  </div>
+
+  <div id="Zawieszenie sportowe (gwintowane)" class="tab">
+    <h2>Zawieszenie sportowe (gwintowane)</h2>
+    <img src="zawiesznie1.png" alt="zawiesznie" height="150px"/>
+    <img src="zawiesznie2.png" alt="zawiesznie" height="150px"/>
+    <hr>
+    <p>
+      <ul><li><strong>Do czego służy:</strong></li>
+        <br>Zastępuje seryjne amortyzatory i sprężyny, by poprawić prowadzenie auta i wygląd (niższy prześwit).
+        <hr>
+        <br><li><strong>Jak działa:</strong></li>
+        <br>Zawieszenie sportowe ma twardsze sprężyny i amortyzatory o regulowanym tłumieniu. W wersji gwintowanej można ustawiać wysokość auta, twardość i nawet kąt nachylenia kół.
+        <hr>
+        <br><li><strong>Efekt:</strong></li>
+        <br>Lepsze trzymanie się drogi.
+        <br>Mniejsze przechyły na zakrętach.
+        <br>Sportowy wygląd – obniżenie samochodu.
+        <hr>
+        <br><li><strong>Inne informacje:</strong></li>
+        <br>Popularne marki: KW, Bilstein, H&R, Tein.
+        <br>Ustawienie geometrii po montażu to konieczność.
+        <br>W niektórych autach można połączyć z elektroniczną regulacją (np. EDC, adaptive).
+        <hr>
+    </p>
+  </div>
+
+  <div id="system-nos" class="tab">
+    <h2>System podtlenku azotu (NOS/Nitro)</h2>
+    <img src="nitro1.png" alt="nitro" height="180px"/>
+    <img src="nitro2.png" alt="nitro" height="180px"/>
+    <hr>
+    <p>
+      <ul><li><strong>Do czego służą:</strong></li>
+        <br>To sposób na chwilowe, ekstremalne zwiększenie mocy silnika – często stosowany w wyścigach drag lub do efektownych startów.
+        <hr>
+        <br><li><strong>Jak działa:</strong></li>
+        <br>Podtlenek azotu (N₂O) dostarcza więcej tlenu do komory spalania. Gdy gaz się rozkłada pod wpływem wysokiej temperatury, uwalnia dodatkowy tlen, który pozwala spalić więcej paliwa. Więcej spalonego paliwa = więcej energii = więcej mocy.
+        <hr>
+        <br><li><strong>Efekt:</strong></li>
+        <br>Nagły przyrost mocy (od +20 do nawet +200 KM).
+        <br>Agresywne przyspieszenie.
+        <br>Spektakularny efekt wizualny i dźwiękowy.
+        <hr>
+        <br><li><strong>Inne informacje:</strong></li>
+        <br>Systemy dzielą się na „dry” (sam gaz) i „wet” (gaz + paliwo).
+        <br>Wymagają bardzo precyzyjnego montażu, aby uniknąć uszkodzenia silnika.
+        <br>Stosowany raczej do krótkotrwałego użytku – np. na prostej, nie na torze.
+        <br>Znany z serii „Fast & Furious”, ale w rzeczywistości wymaga fachowej wiedzy.
+        <hr>
+    </p>
+  </div>
+
+  <div id="sprzeglo-sportowe" class="tab">
+    <h2>Sprzęgło sportowe</h2>
+    <img src="sprzęgło1.png" alt="sprzęgło" height="220px"/>
+    <hr>
+    <p>
+      <ul><li><strong>Do czego służy:</strong></li>
+        <br>Sprzęgło to element, który łączy i rozłącza silnik ze skrzynią biegów. W wersji sportowej zaprojektowane jest do przenoszenia większego momentu obrotowego i częstego, agresywnego użytkowania.
+        <hr>
+        <br><li><strong>Jak działa:</strong></li>
+        <br>Sportowe sprzęgło wykorzystuje mocniejsze sprężyny dociskowe i specjalne okładziny cierne (np. kevlar, ceramika, metaliczne kompozyty). Zapobiega poślizgowi podczas gwałtownego przyspieszania i pozwala szybciej przenieść moc na koła.
+        <hr>
+        <br><li><strong>Efekt:</strong></li>
+        <br>Lepsze przenoszenie mocy i brak „ślizgania się” sprzęgła.
+        <br>Szybsza reakcja na zmianę biegów.
+        <br>Często twardszy pedał sprzęgła – wymaga wprawy.
+        <hr>
+        <br><li><strong>Inne informacje:</strong></li>
+        <br>Istnieją sprzęgła jednotarczowe (do umiarkowanego tuningu) i wielotarczowe (do ekstremalnych mocy).
+        <br>Idealne przy modyfikacjach powyżej +30–50% mocy seryjnej.
+        <br>W połączeniu z lekkim kołem zamachowym daje bardzo sportowy charakter prowadzenia.
+        <hr>
+    </p>
+  </div>
+
+  <!-- SKRYPT -->
+  <script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const tabs = document.querySelectorAll('.tab');
+
+    function pokaz(id) {
+      tabs.forEach(tab => tab.classList.remove('show'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('show');
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.target === id);
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        pokaz(link.dataset.target);
+      });
+    });
+      function changeBg(color) {
+      document.body.style.background = color;}
+  </script>
+</body>
+</html>

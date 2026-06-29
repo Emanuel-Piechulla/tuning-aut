@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator mocy</title>
+<style>
+.tab {
+  display: none;
+}
+
+.tab.show {
+  display: block;
+}
+
+.nav-link {
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.nav-link.active {
+  font-weight: bold;
+}
+body {
+  background-image: url("tuningowane-auta.jpg");
+  background-size: 100%;
+    background-repeat: no-repeat;
+}
+</style>
+<style>
+.calculator-box {
+width 700px;
+margin: 40px auto;
+padding: 30px;
+border-radius: 20px;
+background: linear-gradient(
+  135deg,
+  rgba(255,255,255,0.35),
+  rgba(255,255,255,0.1)
+);
+backdrop-filter: blur(8px);
+box-shadow: 0 0 25px rgba(0,0,0,0.4);
+font-size: 24px;
+}
+</style>
+</head>
+<body>
+    <nav>
+  <h1><a class="nav-link active" data-target="moc">Moc</a></h1>
+  <h1><a class="nav-link" data-target="spalanie">Spalanie</a></h1>
+  <hr>
+</nav>
+<div class="calculator-box">
+<div id="moc" class="tab show">
+  <h2>Kalkulator mocy</h2>
+
+  <input type="number" id="power" placeholder="Moc KM">
+  <input type="number" id="weight" placeholder="Waga kg">
+
+  <button onclick="calcPower()">Oblicz</button>
+
+  <p id="powerResult"></p>
+</div>
+<div id="spalanie" class="tab">
+  <h2>Kalkulator spalania</h2>
+
+  <input type="number" id="distance" placeholder="Dystans km">
+  <input type="number" id="consumption" placeholder="Spalanie l/100km">
+
+  <button onclick="calcFuel()">Oblicz</button>
+
+  <p id="fuelResult"></p>
+</div>
+</div>
+<script>
+const navLinks = document.querySelectorAll('.nav-link');
+const tabs = document.querySelectorAll('.tab');
+
+function pokaz(id) {
+  tabs.forEach(tab => tab.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.dataset.target === id);
+  });
+}
+
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    pokaz(link.dataset.target);
+  });
+});
+</script>
+<script>
+function calcPower() {
+  let power = parseFloat(document.getElementById("power").value);
+  let weight = parseFloat(document.getElementById("weight").value);
+
+  let ratio = power / (weight / 1000);
+
+  document.getElementById("powerResult").innerText =
+    "KM / tona: " + ratio.toFixed(1);
+}
+</script>
+<script>
+function calcFuel() {
+  let distance = parseFloat(document.getElementById("distance").value);
+  let consumption = parseFloat(document.getElementById("consumption").value);
+
+  let fuel = (consumption / 100) * distance;
+
+  document.getElementById("fuelResult").innerText =
+    "Spalisz: " + fuel.toFixed(2) + " litrów";
+}
+</script>
+</body>
+</html>
